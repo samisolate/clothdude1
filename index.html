@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cloth Dude — Premium Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+
+<style>
+/* ============================================================
+   CSS — CLOTH DUDE  ·  MOBILE-FIRST
+   Base = mobile (375px). Scale up with min-width.
+   ============================================================ */
+
+/* ── TOKENS ── */
+:root {
+  --black:      #0e0e0e;
+  --white:      #fafaf7;
+  --beige:      #e8e0d0;
+  --warm-gray:  #b5afa5;
+  --taupe:      #8a8078;
+  --cream:      #f3ede3;
+  --dark-taupe: #4a4540;
+  --accent:     #c8a882;
+  --red:        #c0392b;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-serif:   'Cormorant Garamond', serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --nav-h:  56px;
+  --cat-h:  44px;
+  --sticky-offset: calc(var(--nav-h) + var(--cat-h));
+
+  --r:    10px;
+  --r-lg: 16px;
+  --shadow:    0 2px 16px rgba(14,14,14,0.07);
+  --shadow-lg: 0 8px 36px rgba(14,14,14,0.13);
+  --t: 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);background:var(--white);color:var(--black);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.scroll-locked{overflow:hidden;position:fixed;width:100%;left:0}
+img{display:block;max-width:100%;height:auto}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit;-webkit-tap-highlight-color:transparent}
+ul{list-style:none}
+input,select{font-family:var(--font-body)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--warm-gray);border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ── NAVBAR ── */
+#navbar{
+  position:sticky;top:0;z-index:900;
+  height:var(--nav-h);
+  background:rgba(250,250,247,0.96);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(181,175,165,0.22);
+  display:flex;align-items:center;
+  padding:0 16px;gap:10px;
+  transition:box-shadow var(--t);
+}
+#navbar.scrolled{box-shadow:var(--shadow)}
+.nav-logo{
+  font-family:var(--font-display);font-size:1.35rem;letter-spacing:0.08em;
+  color:var(--black);white-space:nowrap;
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
+}
+.nav-logo span{color:var(--accent)}
+.nav-logo-img{height:28px;width:auto;object-fit:contain;flex-shrink:0}
+.nav-search-wrap{display:none}
+.nav-actions{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-search-btn{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--black);transition:background var(--t);
+}
+.nav-search-btn:hover{background:var(--beige)}
+.nav-btn{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--black);position:relative;transition:background var(--t);
+}
+.nav-btn:hover{background:var(--beige)}
+.nav-btn .badge{
+  position:absolute;top:4px;right:4px;
+  width:16px;height:16px;
+  background:var(--black);color:var(--white);border-radius:50%;
+  font-size:0.58rem;font-weight:700;
+  display:none;align-items:center;justify-content:center;
+}
+.nav-btn .badge.show{display:flex}
+
+/* Mobile search drop-down */
+#mobile-search-bar{
+  position:sticky;top:var(--nav-h);z-index:890;
+  background:var(--white);border-bottom:1px solid var(--beige);
+  padding:10px 16px;display:none;
+}
+#mobile-search-bar.open{display:block}
+#mobile-search-bar input{
+  width:100%;padding:10px 16px 10px 38px;
+  border:1.5px solid var(--beige);border-radius:50px;
+  background:var(--cream);font-size:0.9rem;color:var(--black);outline:none;
+  transition:border-color var(--t);
+}
+#mobile-search-bar input:focus{border-color:var(--accent)}
+#mobile-search-bar .msearch-icon{
+  position:absolute;left:28px;top:50%;transform:translateY(-50%);
+  color:var(--warm-gray);pointer-events:none;
+}
+
+/* ── CATEGORY BAR ── */
+#cat-bar{
+  background:var(--white);border-bottom:1px solid var(--beige);
+  overflow-x:auto;scrollbar-width:none;
+  position:sticky;top:var(--nav-h);z-index:800;
+  -webkit-overflow-scrolling:touch;
+}
+#cat-bar::-webkit-scrollbar{display:none}
+.cat-bar-inner{display:flex;padding:0 12px;white-space:nowrap;min-width:max-content}
+.cat-btn{
+  padding:12px 14px;font-size:0.72rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--taupe);border-bottom:2px solid transparent;
+  transition:color var(--t),border-color var(--t);
+}
+.cat-btn:hover{color:var(--black)}
+.cat-btn.active{color:var(--black);border-bottom-color:var(--black)}
+
+/* ── HERO ── */
+#hero{
+  position:relative;
+  min-height:calc(100svh - var(--sticky-offset));
+  overflow:hidden;background:#1a1814;
+  display:flex;align-items:flex-end;
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  animation:hero-zoom 12s ease-out forwards;
+}
+/* Subtle Ken Burns zoom-in on load — stops at 1.04 so it never feels restless */
+@keyframes hero-zoom{
+  from{transform:scale(1.08)}
+  to{transform:scale(1.0)}
+}
+/* Mobile: bottom-up dark gradient — text always readable */
+.hero-bg::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(to top,
+      rgba(10,9,8,0.82) 0%,
+      rgba(10,9,8,0.45) 38%,
+      rgba(10,9,8,0.12) 65%,
+      rgba(10,9,8,0.0)  82%
+    );
+}
+.hero-content{
+  position:relative;z-index:2;width:100%;
+  padding:0 22px 44px;
+  display:flex;flex-direction:column;gap:0;
+}
+.hero-text{width:100%}
+
+/* ── Entrance animations ── */
+@keyframes hero-fade-up{
+  from{opacity:0;transform:translateY(22px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+/* Each child of .hero-text animates in with staggered delay */
+.hero-eyebrow{
+  font-size:0.65rem;letter-spacing:0.26em;text-transform:uppercase;
+  color:rgba(250,250,247,0.7);margin-bottom:12px;font-weight:500;
+  opacity:0;animation:hero-fade-up 0.7s ease 0.15s forwards;
+}
+.hero-title{
+  font-family:var(--font-serif);font-size:2.5rem;font-weight:500;
+  line-height:1.06;color:var(--white);margin-bottom:28px;letter-spacing:-0.01em;
+  opacity:0;animation:hero-fade-up 0.75s ease 0.35s forwards;
+}
+.hero-ctas{
+  display:flex;gap:12px;flex-wrap:wrap;
+  opacity:0;animation:hero-fade-up 0.75s ease 0.55s forwards;
+}
+
+/* ── CTA Buttons ── */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;
+  background:var(--white);color:var(--black);
+  font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  border-radius:8px;border:1.5px solid rgba(14,14,14,0.0);
+  transition:background var(--t),color var(--t),transform var(--t),box-shadow var(--t);
+  box-shadow:0 4px 18px rgba(14,14,14,0.22);
+  white-space:nowrap;
+}
+.btn-primary:hover{
+  background:var(--accent);color:var(--white);
+  box-shadow:0 6px 24px rgba(200,168,130,0.38);
+  transform:translateY(-2px);
+}
+.btn-primary:active{transform:scale(0.97) translateY(0)}
+/* Arrow icon inside primary button */
+.btn-primary .btn-arrow{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;
+  transition:transform var(--t);
+  flex-shrink:0;
+}
+.btn-primary:hover .btn-arrow{transform:translateX(4px)}
+
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;
+  border:1.5px solid rgba(250,250,247,0.45);
+  color:rgba(250,250,247,0.85);
+  font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  border-radius:8px;
+  transition:border-color var(--t),background var(--t),color var(--t);
+  white-space:nowrap;
+}
+.btn-ghost:hover{
+  border-color:rgba(250,250,247,0.85);
+  color:var(--white);
+  background:rgba(250,250,247,0.08);
+}
+.btn-ghost:active{background:rgba(250,250,247,0.14)}
+
+.hero-cards{display:none}
+.hero-card{display:none}
+.hero-card-img,.hero-card-body,.hero-card-name,.hero-card-price,.hero-card-badge{}
+
+/* Scroll-down hint pill — desktop only */
+.hero-scroll-hint{
+  display:none;
+  position:absolute;
+  bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:3;
+  opacity:0;
+  animation:hero-fade-up 0.8s ease 1.1s forwards;
+}
+.hero-scroll-hint span{
+  display:block;
+  width:24px;height:38px;
+  border:1.5px solid rgba(250,250,247,0.4);
+  border-radius:12px;
+  position:relative;
+}
+.hero-scroll-hint span::before{
+  content:'';
+  position:absolute;
+  top:6px;left:50%;transform:translateX(-50%);
+  width:4px;height:8px;
+  background:rgba(250,250,247,0.7);
+  border-radius:2px;
+  animation:scroll-dot 2s ease-in-out infinite;
+}
+@keyframes scroll-dot{
+  0%  {opacity:1;transform:translateX(-50%) translateY(0)}
+  80% {opacity:0;transform:translateX(-50%) translateY(14px)}
+  100%{opacity:0;transform:translateX(-50%) translateY(14px)}
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--black);padding:11px 0;overflow:hidden}
+.marquee-track{display:flex;animation:marquee 20s linear infinite;width:max-content}
+.marquee-track span{
+  font-family:var(--font-display);font-size:0.78rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--warm-gray);padding:0 24px;white-space:nowrap;
+}
+.marquee-track span.accent{color:var(--accent)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION SHARED ── */
+.section-header{
+  display:flex;flex-direction:column;
+  align-items:flex-start;gap:10px;margin-bottom:28px;
+}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(1.9rem,6vw,4rem);
+  letter-spacing:0.02em;line-height:1;
+}
+.section-title em{
+  font-family:var(--font-serif);font-style:italic;
+  font-size:0.7em;color:var(--taupe);display:block;
+}
+.section-link{
+  font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;
+  font-weight:500;color:var(--taupe);
+  display:flex;align-items:center;gap:5px;
+  transition:color var(--t);
+}
+.section-link:hover{color:var(--black)}
+
+/* ── FEATURED ── */
+#featured{padding:48px 16px;background:var(--cream)}
+.featured-grid{
+  display:flex;gap:12px;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  margin:0 -16px;padding:0 16px 4px;
+}
+.featured-grid::-webkit-scrollbar{display:none}
+.featured-card{
+  position:relative;overflow:hidden;
+  border-radius:var(--r-lg);background:var(--beige);
+  cursor:pointer;flex:0 0 74vw;max-width:290px;min-height:320px;
+  scroll-snap-align:start;transition:transform var(--t);
+}
+.featured-card:active{transform:scale(0.98)}
+.featured-card img{width:100%;height:100%;object-fit:cover}
+.featured-card-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:40px 16px 16px;
+  background:linear-gradient(to top,rgba(14,14,14,0.75),transparent);
+  color:var(--white);
+}
+.featured-card-info h3{font-family:var(--font-display);font-size:1.05rem;letter-spacing:0.06em}
+.featured-card-info p{font-size:0.75rem;color:rgba(250,250,247,0.7);margin-top:2px}
+.featured-tag{
+  position:absolute;top:12px;left:12px;
+  padding:4px 10px;border-radius:50px;
+  font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+}
+.tag-new{background:var(--black);color:var(--white)}
+.tag-sale{background:var(--red);color:var(--white)}
+.tag-best{background:var(--accent);color:var(--white)}
+
+/* ── SHOP ── */
+#shop{padding:48px 16px;background:var(--white)}
+.shop-layout{display:block}
+.filter-toggle-mobile{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 18px;border:1.5px solid var(--beige);
+  border-radius:50px;font-size:0.78rem;font-weight:500;
+  background:var(--white);color:var(--black);margin-bottom:20px;
+  transition:background var(--t),border-color var(--t);min-height:42px;
+}
+.filter-toggle-mobile:active{background:var(--beige)}
+.filter-panel{
+  display:none;position:fixed;inset:0;z-index:950;
+  background:var(--white);overflow-y:auto;
+  padding:24px 20px 80px;-webkit-overflow-scrolling:touch;
+}
+.filter-panel.mobile-open{display:block}
+.filter-panel h3{
+  font-family:var(--font-display);font-size:1.2rem;letter-spacing:0.1em;
+  margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;
+}
+.filter-clear{
+  font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--taupe);cursor:pointer;font-family:var(--font-body);transition:color var(--t);
+}
+.filter-clear:hover{color:var(--black)}
+.filter-group{margin-bottom:24px}
+.filter-group-label{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--taupe);margin-bottom:12px;
+}
+.price-range{display:flex;gap:10px;align-items:center}
+.price-range input[type="number"]{
+  width:88px;padding:9px 10px;border:1.5px solid var(--beige);
+  border-radius:8px;background:var(--cream);font-size:0.85rem;
+  color:var(--black);outline:none;transition:border-color var(--t);
+}
+.price-range input:focus{border-color:var(--accent)}
+.price-range span{color:var(--warm-gray);font-size:0.85rem}
+.color-dots{display:flex;flex-wrap:wrap;gap:10px}
+.color-dot{
+  width:28px;height:28px;border-radius:50%;
+  border:2.5px solid transparent;cursor:pointer;
+  transition:transform var(--t),border-color var(--t);
+}
+.color-dot.active{border-color:var(--black)}
+.color-dot:active{transform:scale(1.18)}
+.size-chips{display:flex;flex-wrap:wrap;gap:8px}
+.size-chip{
+  padding:8px 14px;border:1.5px solid var(--beige);
+  border-radius:8px;font-size:0.82rem;font-weight:500;
+  cursor:pointer;background:var(--white);
+  min-height:40px;min-width:44px;text-align:center;
+  transition:all var(--t);
+}
+.size-chip.active{background:var(--black);color:var(--white);border-color:var(--black)}
+.filter-apply{
+  width:100%;padding:14px;background:var(--black);color:var(--white);
+  font-size:0.82rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  border-radius:12px;margin-top:8px;transition:background var(--t);min-height:48px;
+}
+.filter-apply:active{background:var(--dark-taupe)}
+.product-grid-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;gap:12px;
+}
+.product-count{font-size:0.8rem;color:var(--taupe)}
+.sort-select{
+  padding:8px 12px;border:1.5px solid var(--beige);border-radius:8px;
+  font-size:0.78rem;background:var(--white);color:var(--black);
+  outline:none;max-width:160px;
+}
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.product-card{
+  background:var(--white);border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid var(--beige);cursor:pointer;position:relative;
+  transition:box-shadow var(--t);-webkit-tap-highlight-color:transparent;
+}
+.product-card:active{box-shadow:var(--shadow-lg)}
+.product-card-img{aspect-ratio:3/4;overflow:hidden;background:var(--cream);position:relative}
+.product-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease}
+.product-card:hover .product-card-img img{transform:scale(1.05)}
+.product-card-quick-add{display:none}
+.product-card-img .card-tag{position:absolute;top:10px;left:10px;z-index:2}
+.product-card-body{padding:10px 12px 12px}
+.product-card-name{
+  font-weight:500;font-size:0.82rem;margin-bottom:3px;
+  overflow:hidden;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.product-card-cat{
+  font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--taupe);margin-bottom:7px;
+}
+.product-card-price{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.price-current{font-weight:700;font-size:0.9rem}
+.price-old{font-size:0.75rem;color:var(--warm-gray);text-decoration:line-through}
+.card-colors{display:flex;gap:5px;margin-top:8px}
+.card-color-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(14,14,14,0.12)}
+.no-results{grid-column:1/-1;text-align:center;padding:60px 16px;color:var(--taupe)}
+.no-results p{font-family:var(--font-serif);font-size:1.2rem}
+
+/* ── MODAL — mobile bottom sheet ── */
+#modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(14,14,14,0.5);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  z-index:1000;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:0;opacity:0;visibility:hidden;
+  transition:opacity var(--t),visibility var(--t);
+}
+#modal-overlay.open{opacity:1;visibility:visible}
+.modal{
+  background:var(--white);border-radius:20px 20px 0 0;width:100%;
+  max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;
+  box-shadow:0 -8px 40px rgba(14,14,14,0.18);
+  transform:translateY(100%);
+  transition:transform 0.35s cubic-bezier(0.32,0.72,0,1);
+}
+#modal-overlay.open .modal{transform:translateY(0)}
+.modal::before{
+  content:'';display:block;width:40px;height:4px;
+  background:var(--beige);border-radius:2px;
+  margin:12px auto 4px;flex-shrink:0;
+}
+.modal-gallery{padding:8px 16px 0}
+.modal-main-img{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--cream);margin-bottom:10px}
+.modal-main-img img{width:100%;height:100%;object-fit:cover;transition:opacity 0.25s ease}
+.modal-thumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.modal-thumbs::-webkit-scrollbar{display:none}
+.modal-thumb{
+  width:60px;height:70px;border-radius:8px;overflow:hidden;
+  border:2px solid transparent;cursor:pointer;flex-shrink:0;
+  transition:border-color var(--t);background:var(--cream);
+}
+.modal-thumb img{width:100%;height:100%;object-fit:cover}
+.modal-thumb.active{border-color:var(--black)}
+.modal-info{padding:18px 16px 32px;display:flex;flex-direction:column}
+.modal-tag{display:inline-block;margin-bottom:10px}
+.modal-close{
+  align-self:flex-end;width:34px;height:34px;border-radius:50%;
+  background:var(--cream);display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--dark-taupe);margin-bottom:12px;transition:background var(--t);
+}
+.modal-close:active{background:var(--beige)}
+.modal-name{font-family:var(--font-serif);font-size:1.55rem;font-weight:500;line-height:1.2;margin-bottom:6px}
+.modal-cat{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--taupe);margin-bottom:12px}
+.modal-price-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.modal-price{font-size:1.45rem;font-weight:700}
+.modal-price-old{font-size:0.92rem;color:var(--warm-gray);text-decoration:line-through}
+.modal-desc{
+  font-family:var(--font-serif);font-size:0.93rem;line-height:1.7;
+  color:var(--dark-taupe);margin-bottom:20px;
+  border-top:1px solid var(--beige);padding-top:14px;
+}
+.modal-label{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--taupe);margin-bottom:10px;
+}
+.modal-colors{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.modal-color-btn{
+  width:32px;height:32px;border-radius:50%;
+  border:2.5px solid transparent;cursor:pointer;position:relative;
+  transition:transform var(--t),border-color var(--t);
+}
+.modal-color-btn.active{border-color:var(--black)}
+.modal-color-btn.active::after{
+  content:'✓';position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;color:white;text-shadow:0 0 3px rgba(0,0,0,0.6);
+}
+.modal-sizes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.modal-size-btn{
+  padding:9px 16px;border:1.5px solid var(--beige);border-radius:8px;
+  font-size:0.82rem;font-weight:500;cursor:pointer;background:var(--white);
+  min-height:42px;transition:all var(--t);
+}
+.modal-size-btn.active{background:var(--black);color:var(--white);border-color:var(--black)}
+.qty-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.qty-stepper{display:flex;align-items:center;border:1.5px solid var(--beige);border-radius:10px;overflow:hidden}
+.qty-btn{
+  width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--black);background:transparent;transition:background var(--t);
+}
+.qty-btn:active{background:var(--cream)}
+.qty-num{
+  width:44px;text-align:center;font-weight:600;font-size:0.9rem;
+  border-left:1px solid var(--beige);border-right:1px solid var(--beige);
+  height:42px;line-height:42px;
+}
+.btn-add-cart{
+  flex:1;padding:14px 20px;background:var(--black);color:var(--white);
+  font-size:0.82rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  border-radius:12px;min-height:48px;transition:background var(--t),transform var(--t);
+}
+.btn-add-cart:active{background:var(--dark-taupe);transform:scale(0.98)}
+
+/* ── CART DRAWER ── */
+#cart-overlay{
+  position:fixed;inset:0;background:rgba(14,14,14,0.4);
+  z-index:1100;opacity:0;visibility:hidden;
+  transition:opacity var(--t),visibility var(--t);
+}
+#cart-overlay.open{opacity:1;visibility:visible;pointer-events:all}
+#cart-drawer{
+  position:fixed;top:0;right:0;width:100vw;
+  height:100vh;height:100dvh;
+  background:var(--white);z-index:1200;
+  display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform var(--t);
+  box-shadow:-6px 0 32px rgba(14,14,14,0.12);
+}
+#cart-drawer.open{transform:translateX(0)}
+.cart-header{
+  padding:18px 18px 14px;border-bottom:1px solid var(--beige);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.cart-header h2{font-family:var(--font-display);font-size:1.3rem;letter-spacing:0.06em}
+.cart-close{
+  width:34px;height:34px;border-radius:50%;background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:background var(--t);
+}
+.cart-close:active{background:var(--beige)}
+.cart-items{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.cart-item{
+  display:grid;grid-template-columns:72px 1fr auto;
+  gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--beige);
+}
+.cart-item:last-child{border-bottom:none}
+.cart-item-img{width:72px;height:88px;border-radius:10px;overflow:hidden;background:var(--cream)}
+.cart-item-img img{width:100%;height:100%;object-fit:cover}
+.cart-item-name{font-weight:500;font-size:0.85rem;margin-bottom:3px}
+.cart-item-meta{font-size:0.72rem;color:var(--taupe);line-height:1.4}
+.cart-item-price{font-weight:600;font-size:0.88rem;margin-top:6px}
+.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.cart-qty-btn{
+  width:28px;height:28px;border-radius:6px;background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.95rem;transition:background var(--t);
+}
+.cart-qty-btn:active{background:var(--beige)}
+.cart-qty-num{font-size:0.85rem;font-weight:600;min-width:22px;text-align:center}
+.cart-remove{color:var(--warm-gray);font-size:0.82rem;transition:color var(--t)}
+.cart-remove:active{color:var(--red)}
+.cart-empty{text-align:center;padding:56px 20px;color:var(--taupe)}
+.cart-empty-icon{font-size:3rem;margin-bottom:14px}
+.cart-empty p{font-family:var(--font-serif);font-size:1.1rem}
+.cart-footer{
+  padding:14px 18px 18px;border-top:1px solid var(--beige);
+  background:var(--cream);flex-shrink:0;
+}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cart-total-label{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--taupe)}
+.cart-total-val{font-family:var(--font-display);font-size:1.5rem}
+.btn-whatsapp{
+  width:100%;padding:15px;background:#25D366;color:var(--white);
+  font-size:0.85rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;box-shadow:0 4px 18px rgba(37,211,102,0.28);
+  transition:background var(--t),transform var(--t);
+}
+.btn-whatsapp:active{background:#1ebe58;transform:scale(0.98)}
+
+/* ── INSTAGRAM ── */
+#instagram{padding:48px 16px;background:var(--black);color:var(--white);text-align:center}
+.ig-eyebrow{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+#instagram .section-title{color:var(--white);margin-bottom:10px}
+#instagram .section-title em{color:var(--accent)}
+.ig-sub{
+  font-family:var(--font-serif);font-size:0.98rem;
+  color:rgba(250,250,247,0.5);max-width:400px;margin:0 auto 28px;line-height:1.7;
+}
+.ig-grid{display:flex;flex-direction:column;gap:0;max-width:420px;margin:0 auto 28px}
+.ig-reel-card{
+  border-radius:var(--r);overflow:hidden;background:#1a1a1a;
+  min-height:400px;display:flex;flex-direction:column;
+}
+.ig-reel-card:nth-child(n+2){display:none}
+.ig-reel-card .instagram-media{margin:0!important;min-width:unset!important;width:100%!important;border-radius:var(--r)!important}
+.btn-ig{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border:1.5px solid rgba(250,250,247,0.22);
+  border-radius:50px;font-size:0.78rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(250,250,247,0.75);min-height:48px;transition:all var(--t);
+}
+.btn-ig:active{border-color:var(--white);color:var(--white)}
+
+/* ── CONTACT ── */
+#contact{
+  padding:48px 16px;background:var(--cream);
+  display:flex;flex-direction:column;gap:28px;
+}
+.contact-eyebrow{
+  font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.contact-eyebrow::before{content:'';display:inline-block;width:20px;height:1px;background:var(--accent)}
+.contact-title{font-family:var(--font-display);font-size:2rem;letter-spacing:0.02em;margin-bottom:12px;line-height:1.05}
+.contact-body{font-family:var(--font-serif);font-size:0.96rem;line-height:1.75;color:var(--dark-taupe);margin-bottom:22px}
+.contact-links{display:flex;flex-direction:column;gap:14px}
+.contact-link-item{
+  display:flex;align-items:center;gap:12px;font-size:0.88rem;
+  color:var(--dark-taupe);min-height:44px;transition:color var(--t);
+}
+.contact-link-item:active{color:var(--black)}
+.contact-link-icon{
+  width:40px;height:40px;background:var(--white);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;box-shadow:var(--shadow);flex-shrink:0;
+}
+.contact-right{}
+.map-embed{
+  width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);
+  background:var(--beige);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+  text-decoration:none;color:var(--taupe);font-family:var(--font-serif);
+  text-align:center;padding:20px;box-shadow:var(--shadow-lg);min-height:160px;
+}
+.map-embed .map-icon{font-size:2.4rem}
+.map-embed .map-label{font-weight:500;color:var(--black);font-size:1rem}
+.map-embed .map-sub{font-size:0.8rem;color:var(--taupe)}
+
+/* ── SHARE / QR ── */
+#share{padding:48px 16px;background:var(--white);text-align:center}
+.share-inner{max-width:400px;margin:0 auto;background:var(--cream);border-radius:22px;padding:34px 18px}
+.share-eyebrow{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.share-title{font-family:var(--font-display);font-size:2rem;letter-spacing:0.04em;margin-bottom:10px}
+.share-sub{font-family:var(--font-serif);font-size:0.93rem;color:var(--taupe);line-height:1.7;margin-bottom:26px}
+.qr-box{
+  width:136px;height:136px;background:var(--white);border:2px dashed var(--warm-gray);
+  border-radius:14px;margin:0 auto 16px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;
+  color:var(--warm-gray);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+}
+.qr-icon{font-size:2.2rem}
+.share-url{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);border:1.5px solid var(--beige);
+  border-radius:50px;padding:10px 18px;font-size:0.8rem;
+  color:var(--dark-taupe);cursor:pointer;min-height:44px;
+  transition:border-color var(--t);
+}
+.share-url:active{border-color:var(--accent)}
+.copy-icon{color:var(--taupe)}
+.share-text{font-size:0.75rem;color:var(--taupe);margin-top:14px;font-family:var(--font-serif);font-style:italic}
+
+/* ── FOOTER ── */
+footer{background:var(--black);color:var(--white);padding:40px 16px 24px}
+.footer-grid{display:flex;flex-direction:column;gap:28px;margin-bottom:32px}
+.footer-brand-logo{font-family:var(--font-display);font-size:1.75rem;letter-spacing:0.06em;margin-bottom:12px}
+.footer-brand-logo span{color:var(--accent)}
+.footer-tagline{font-family:var(--font-serif);font-size:0.9rem;line-height:1.65;color:rgba(250,250,247,0.42);margin-bottom:18px}
+.footer-socials{display:flex;gap:10px}
+.footer-social-btn{
+  width:36px;height:36px;border-radius:8px;background:rgba(250,250,247,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;transition:background var(--t);
+}
+.footer-social-btn:active{background:rgba(200,168,130,0.25)}
+.footer-col h4{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--warm-gray);margin-bottom:12px;
+}
+.footer-col ul{display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{
+  font-size:0.85rem;color:rgba(250,250,247,0.48);
+  transition:color var(--t);min-height:32px;
+  display:flex;align-items:center;
+}
+.footer-col ul li a:active{color:var(--white)}
+.footer-col:nth-child(3),.footer-col:nth-child(4){display:none}
+.footer-bottom{
+  border-top:1px solid rgba(250,250,247,0.08);padding-top:18px;
+  display:flex;flex-direction:column;align-items:center;
+  gap:8px;font-size:0.72rem;color:rgba(250,250,247,0.28);text-align:center;
+}
+.footer-bottom a{color:rgba(200,168,130,0.62)}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:var(--black);color:var(--white);
+  padding:12px 24px;border-radius:50px;
+  font-size:0.82rem;font-weight:500;z-index:9999;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  white-space:nowrap;box-shadow:0 6px 28px rgba(14,14,14,0.25);
+  max-width:calc(100vw - 32px);
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ================================================================
+   TABLET  min-width: 640px
+   ================================================================ */
+@media(min-width:640px){
+  :root{--nav-h:60px;--cat-h:46px}
+  #navbar{padding:0 24px;gap:14px}
+  .nav-logo{font-size:1.5rem}
+  .nav-logo-img{height:32px}
+  .nav-search-btn{display:none}
+  .nav-search-wrap{
+    display:block;flex:1;max-width:320px;margin:0 auto;position:relative;
+  }
+  .nav-search-wrap input{
+    width:100%;padding:9px 16px 9px 38px;
+    border:1.5px solid var(--beige);border-radius:50px;
+    background:var(--cream);font-size:0.85rem;color:var(--black);outline:none;
+    transition:border-color var(--t),box-shadow var(--t);
+  }
+  .nav-search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,168,130,0.15)}
+  .nav-search-wrap .search-icon{
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    color:var(--warm-gray);pointer-events:none;
+  }
+  #mobile-search-bar{display:none!important}
+  .cat-btn{padding:13px 18px;font-size:0.76rem}
+  #hero{align-items:center}
+  .hero-bg::after{
+    /* Tablet/desktop: left-to-right fade — text on left, image visible on right */
+    background:linear-gradient(
+      108deg,
+      rgba(10,9,8,0.80) 0%,
+      rgba(10,9,8,0.55) 36%,
+      rgba(10,9,8,0.15) 58%,
+      rgba(10,9,8,0.0)  72%
+    );
+  }
+  .hero-content{
+    flex-direction:row;align-items:flex-end;justify-content:space-between;
+    padding:56px 32px 48px;gap:28px;
+    min-height:calc(100svh - var(--sticky-offset));
+  }
+  .hero-eyebrow{color:rgba(250,250,247,0.72)}
+  .hero-title{color:var(--white);font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:28px}
+  .btn-primary{background:var(--white);color:var(--black)}
+  .btn-ghost{border-color:rgba(250,250,247,0.45);color:rgba(250,250,247,0.85)}
+  .hero-cards{
+    display:flex;gap:12px;align-items:flex-end;flex-shrink:0;padding-bottom:0;
+    opacity:0;animation:hero-fade-up 0.8s ease 0.75s forwards;
+  }
+  .hero-card{
+    display:block;width:148px;border-radius:18px;overflow:hidden;
+    background:var(--white);box-shadow:0 8px 36px rgba(14,14,14,0.14);
+    cursor:pointer;position:relative;transition:transform var(--t),box-shadow var(--t);
+  }
+  .hero-card:nth-child(1){transform:translateY(-20px)}
+  .hero-card:nth-child(1):hover{transform:translateY(-28px);box-shadow:0 18px 48px rgba(14,14,14,0.2)}
+  .hero-card:nth-child(2):hover{transform:translateY(-8px);box-shadow:0 18px 48px rgba(14,14,14,0.2)}
+  .hero-card-img{aspect-ratio:3/4;overflow:hidden;background:var(--cream)}
+  .hero-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease}
+  .hero-card:hover .hero-card-img img{transform:scale(1.06)}
+  .hero-card-body{padding:10px 12px 12px}
+  .hero-card-name{font-family:var(--font-display);font-size:0.78rem;letter-spacing:0.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-card-price{font-size:0.82rem;font-weight:700;color:var(--dark-taupe)}
+  .hero-card-badge{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:50px;font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase}
+  #featured{padding:56px 24px}
+  .section-header{flex-direction:row;align-items:flex-end;margin-bottom:36px}
+  .featured-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    overflow:visible;margin:0;padding:0;
+  }
+  .featured-card{flex:none;max-width:none;min-height:280px;scroll-snap-align:none}
+  .featured-card:first-child{min-height:340px}
+  #shop{padding:56px 24px}
+  .product-grid{gap:14px}
+  .product-card-quick-add{
+    display:block;position:absolute;bottom:-50px;left:0;right:0;
+    padding:11px 14px;background:rgba(14,14,14,0.88);
+    backdrop-filter:blur(6px);color:var(--white);text-align:center;
+    font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+    transition:bottom 0.3s ease;
+  }
+  .product-card:hover .product-card-quick-add{bottom:0}
+  #modal-overlay{align-items:center;padding:20px}
+  .modal{
+    border-radius:20px;display:grid;grid-template-columns:1fr 1fr;
+    max-height:88vh;transform:scale(0.95) translateY(16px);max-width:860px;
+  }
+  .modal::before{display:none}
+  #modal-overlay.open .modal{transform:scale(1) translateY(0)}
+  .modal-gallery{position:sticky;top:0;height:fit-content;padding:20px}
+  .modal-main-img{aspect-ratio:3/4;margin-bottom:10px}
+  .modal-info{padding:28px 28px 28px 8px}
+  .modal-name{font-size:1.75rem}
+  #cart-drawer{width:400px}
+  #contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:56px 24px}
+  .map-embed{aspect-ratio:4/3;min-height:auto}
+  .ig-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    max-width:600px;margin:0 auto 28px;
+  }
+  .ig-reel-card:nth-child(n+2){display:flex}
+  .ig-reel-card:nth-child(n+3){display:none}
+  #share{padding:56px 24px}
+  .share-inner{padding:44px 32px;max-width:480px}
+  footer{padding:52px 24px 28px}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:32px}
+  .footer-col:nth-child(3),.footer-col:nth-child(4){display:block}
+  .footer-bottom{flex-direction:row;justify-content:space-between}
+  #instagram{padding:56px 24px}
+}
+
+/* ================================================================
+   DESKTOP  min-width: 1024px
+   ================================================================ */
+@media(min-width:1024px){
+  :root{--nav-h:64px;--cat-h:49px}
+  #navbar{padding:0 32px;gap:16px}
+  .nav-logo{font-size:1.7rem}
+  .nav-logo-img{height:38px}
+  .nav-search-wrap{max-width:380px}
+  .cat-btn{padding:14px 20px;font-size:0.8rem}
+  .hero-content{padding:72px 64px}
+  .hero-title{font-size:clamp(3rem,5.5vw,5rem)}
+  .hero-card{width:188px}
+  .hero-card:nth-child(1){transform:translateY(-28px)}
+  .hero-scroll-hint{display:block}
+  #featured{padding:80px 40px}
+  .section-header{margin-bottom:48px}
+  .featured-grid{grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+  .featured-card:first-child{grid-row:span 2;min-height:540px}
+  .featured-card:not(:first-child){min-height:250px}
+  #shop{padding:80px 40px}
+  .shop-layout{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+  .filter-panel{
+    display:block;position:sticky;
+    top:calc(var(--sticky-offset) + 20px);
+    max-height:calc(100vh - var(--sticky-offset) - 40px);
+    overflow-y:auto;background:var(--cream);
+    border-radius:var(--r-lg);padding:28px 24px;
+    inset:unset;z-index:auto;
+  }
+  .filter-toggle-mobile{display:none}
+  .product-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+  .modal{max-width:900px}
+  .modal-name{font-size:1.9rem}
+  #cart-drawer{width:420px}
+  #contact{padding:80px 40px;gap:60px}
+  #instagram{padding:80px 40px}
+  .ig-grid{
+    grid-template-columns:repeat(4,1fr);gap:16px;
+    max-width:1000px;
+  }
+  .ig-reel-card:nth-child(n+2){display:flex}
+  .ig-reel-card:nth-child(n+5){display:none}
+  .ig-reel-card{min-height:480px}
+  #share{padding:80px 40px}
+  footer{padding:64px 40px 32px}
+  .footer-grid{grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+}
+
+/* ================================================================
+   WIDE  min-width: 1280px
+   ================================================================ */
+@media(min-width:1280px){
+  .hero-card{width:200px}
+  .hero-card:nth-child(1){transform:translateY(-28px)}
+  .hero-content{padding:72px 80px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">
+    <img class="nav-logo-img" src="https://i.ibb.co/TDKvPFzx/Screenshot-2026-03-15-at-5-10-19-AM.png" alt="Cloth Dude Logo"/>
+    Cloth<span>.</span>Dude
+  </a>
+
+  <div class="nav-search-wrap">
+    <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="nav-search" placeholder="Search products…" aria-label="Search products"/>
+  </div>
+
+  <div class="nav-actions">
+    <!-- Mobile-only search toggle -->
+    <button class="nav-search-btn" id="mobile-search-toggle" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <a href="https://instagram.com/clothdude007" target="_blank" rel="noopener noreferrer" class="nav-btn" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+    </a>
+    <button class="nav-btn" id="cart-open-btn" aria-label="Open cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="badge" id="cart-badge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile search drop-down bar -->
+<div id="mobile-search-bar">
+  <svg class="msearch-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  <input type="text" id="mobile-search-input" placeholder="Search products…" aria-label="Search products"/>
+</div>
+
+<!-- ============================================================
+     CATEGORY NAV BAR
+     ============================================================ -->
+<div id="cat-bar">
+  <div class="cat-bar-inner" id="cat-bar-inner">
+    <button class="cat-btn active" data-cat="all">All</button>
+    <button class="cat-btn" data-cat="Shirts">Shirts</button>
+    <button class="cat-btn" data-cat="Graphic Shirts">Graphic Shirts</button>
+    <button class="cat-btn" data-cat="Oversized Shirts">Oversized Shirts</button>
+    <button class="cat-btn" data-cat="Jeans">Jeans</button>
+    <button class="cat-btn" data-cat="Pants">Pants</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <!-- Background model image -->
+  <div class="hero-bg">
+    <img
+      src="https://i.ibb.co/j9gpqMfp/Chat-GPT-Image-Mar-16-2026-at-12-21-13-AM.png"
+      alt="Cloth Dude fashion model"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="hero-content">
+    <!-- Left: text -->
+    <div class="hero-text">
+      <p class="hero-eyebrow">Style That Speaks For You</p>
+      <h1 class="hero-title">
+        Shirts for the<br>Modern Man
+      </h1>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="scrollToShop(true)">
+          Discover Now
+          <span class="btn-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </button>
+        <a class="btn-ghost" href="#contact">Find Us</a>
+      </div>
+    </div>
+
+    <!-- Right: floating product cards — filled by JS -->
+    <div class="hero-cards" id="hero-cards"></div>
+  </div>
+
+  <!-- Scroll indicator — visible on desktop only -->
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span></span>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track">
+    <span>Cloth Dude</span><span class="accent">✦</span>
+    <span>Premium Fashion</span><span class="accent">✦</span>
+    <span>Wear Your Story</span><span class="accent">✦</span>
+    <span>New Collection</span><span class="accent">✦</span>
+    <span>Order via WhatsApp</span><span class="accent">✦</span>
+    <span>Limited Edition</span><span class="accent">✦</span>
+    <span>Cloth Dude</span><span class="accent">✦</span>
+    <span>Premium Fashion</span><span class="accent">✦</span>
+    <span>Wear Your Story</span><span class="accent">✦</span>
+    <span>New Collection</span><span class="accent">✦</span>
+    <span>Order via WhatsApp</span><span class="accent">✦</span>
+    <span>Limited Edition</span><span class="accent">✦</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     FEATURED COLLECTION
+     ============================================================ -->
+<section id="featured">
+  <div class="section-header">
+    <div class="section-title">
+      <em>curated for you</em>
+      Featured
+    </div>
+    <button class="section-link" onclick="scrollToShop(true)">
+      Shop All
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+  <div class="featured-grid" id="featured-grid">
+    <!-- Filled by JS -->
+  </div>
+</section>
+
+<!-- ============================================================
+     SHOP SECTION
+     ============================================================ -->
+<section id="shop">
+  <div class="section-header">
+    <div class="section-title">
+      <em>explore</em>
+      Our Collection
+    </div>
+  </div>
+
+  <!-- Mobile filter toggle -->
+  <button class="filter-toggle-mobile" id="filter-toggle-mobile" onclick="toggleMobileFilter()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+    Filters
+  </button>
+
+  <div class="shop-layout">
+    <!-- Filter Panel -->
+    <aside class="filter-panel" id="filter-panel">
+      <h3>
+        Filter
+        <span class="filter-clear" onclick="clearFilters()">Clear all</span>
+      </h3>
+
+      <div class="filter-group">
+        <div class="filter-group-label">Price Range (₹)</div>
+        <div class="price-range">
+          <input type="number" id="min-price" placeholder="Min" min="0"/>
+          <span>—</span>
+          <input type="number" id="max-price" placeholder="Max" min="0"/>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">Color</div>
+        <div class="color-dots" id="filter-colors"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">Size</div>
+        <div class="size-chips" id="filter-sizes">
+          <button class="size-chip" data-size="S">S</button>
+          <button class="size-chip" data-size="M">M</button>
+          <button class="size-chip" data-size="L">L</button>
+          <button class="size-chip" data-size="XL">XL</button>
+          <button class="size-chip" data-size="XXL">XXL</button>
+          <button class="size-chip" data-size="28">28</button>
+          <button class="size-chip" data-size="30">30</button>
+          <button class="size-chip" data-size="32">32</button>
+          <button class="size-chip" data-size="34">34</button>
+          <button class="size-chip" data-size="36">36</button>
+        </div>
+      </div>
+
+      <button class="filter-apply" onclick="applyFilters(true)">Apply Filters</button>
+      <button class="filter-apply" style="background:var(--cream);color:var(--black);margin-top:8px;border:1.5px solid var(--beige);" onclick="toggleMobileFilter()">Close</button>
+    </aside>
+
+    <!-- Product Grid -->
+    <div>
+      <div class="product-grid-header">
+        <span class="product-count" id="product-count">0 products</span>
+        <select class="sort-select" id="sort-select" onchange="sortProducts()">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+        </select>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRODUCT DETAIL MODAL
+     ============================================================ -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Product details" aria-hidden="true">
+  <div class="modal" id="modal">
+    <div class="modal-gallery" id="modal-gallery">
+      <div class="modal-main-img">
+        <img src="" alt="" id="modal-main-img"/>
+      </div>
+      <div class="modal-thumbs" id="modal-thumbs"></div>
+    </div>
+    <div class="modal-info">
+      <button class="modal-close" id="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <span id="modal-tag" class="modal-tag"></span>
+      <h2 class="modal-name" id="modal-name"></h2>
+      <p class="modal-cat" id="modal-cat"></p>
+      <div class="modal-price-row">
+        <span class="modal-price" id="modal-price"></span>
+        <span class="modal-price-old" id="modal-old-price"></span>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+
+      <div class="modal-label">Color: <span id="modal-selected-color" style="font-weight:600;color:var(--black);text-transform:capitalize;"></span></div>
+      <div class="modal-colors" id="modal-colors"></div>
+
+      <div class="modal-label">Size: <span id="modal-selected-size" style="font-weight:600;color:var(--black);"></span></div>
+      <div class="modal-sizes" id="modal-sizes"></div>
+
+      <div class="qty-row">
+        <div class="qty-stepper">
+          <button class="qty-btn" onclick="changeQty(-1)" aria-label="Decrease quantity">−</button>
+          <span class="qty-num" id="modal-qty">1</span>
+          <button class="qty-btn" onclick="changeQty(1)" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn-add-cart" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CART OVERLAY + DRAWER
+     ============================================================ -->
+<div id="cart-overlay" onclick="closeCart()"></div>
+<aside id="cart-drawer" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cart-total">₹0</span>
+    </div>
+    <button class="btn-whatsapp" id="whatsapp-btn" onclick="checkoutWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order via WhatsApp
+    </button>
+  </div>
+</aside>
+
+<!-- ============================================================
+     INSTAGRAM SECTION
+     ============================================================ -->
+<section id="instagram">
+  <p class="ig-eyebrow">Follow our journey</p>
+  <div class="section-title">
+    Cloth Dude on<br><em>Instagram</em>
+  </div>
+  <p class="ig-sub">
+    Real looks, real fits. Watch our latest Reels and get inspired — then order straight through WhatsApp.
+  </p>
+
+  <div class="ig-grid">
+
+    <!-- Reel 1 -->
+    <div class="ig-reel-card">
+      <blockquote
+        class="instagram-media"
+        data-instgrm-permalink="https://www.instagram.com/reel/DV2h499krHY/"
+        data-instgrm-version="14"
+        style="background:#1a1a1a;border:0;border-radius:12px;margin:0;max-width:100%;width:100%;">
+      </blockquote>
+    </div>
+
+    <!-- Reel 2 -->
+    <div class="ig-reel-card">
+      <blockquote
+        class="instagram-media"
+        data-instgrm-permalink="https://www.instagram.com/reel/DVv4zbvEh9B/"
+        data-instgrm-version="14"
+        style="background:#1a1a1a;border:0;border-radius:12px;margin:0;max-width:100%;width:100%;">
+      </blockquote>
+    </div>
+
+    <!-- Reel 3 -->
+    <div class="ig-reel-card">
+      <blockquote
+        class="instagram-media"
+        data-instgrm-permalink="https://www.instagram.com/reel/DVtRw25EoT8/"
+        data-instgrm-version="14"
+        style="background:#1a1a1a;border:0;border-radius:12px;margin:0;max-width:100%;width:100%;">
+      </blockquote>
+    </div>
+
+    <!-- Reel 4 -->
+    <div class="ig-reel-card">
+      <blockquote
+        class="instagram-media"
+        data-instgrm-permalink="https://www.instagram.com/reel/DVsx4bXEgND/"
+        data-instgrm-version="14"
+        style="background:#1a1a1a;border:0;border-radius:12px;margin:0;max-width:100%;width:100%;">
+      </blockquote>
+    </div>
+
+  </div>
+
+  <a href="https://instagram.com/clothdude007" target="_blank" rel="noopener noreferrer" class="btn-ig">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+    @clothdude007
+  </a>
+</section>
+
+<!-- Instagram embed script — loads all blockquotes above -->
+<script async src="//www.instagram.com/embed.js"></script>
+
+<!-- ============================================================
+     CONTACT / LOCATION
+     ============================================================ -->
+<section id="contact">
+  <div class="contact-left">
+    <p class="contact-eyebrow">Get in touch</p>
+    <h2 class="contact-title">We're here<br>for you.</h2>
+    <p class="contact-body">
+      Visit us in-store, reach us on WhatsApp for orders, or follow along on Instagram. We love hearing from our community.
+    </p>
+    <div class="contact-links">
+      <a href="https://wa.me/918210756163" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+        <span class="contact-link-icon">💬</span>
+        WhatsApp: +91 82107 56163
+      </a>
+      <a href="https://instagram.com/clothdude007" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+        <span class="contact-link-icon">📸</span>
+        @clothdude007
+      </a>
+      <a href="https://maps.app.goo.gl/ACeR8KtkF9m9sWD3A" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+        <span class="contact-link-icon">📍</span>
+        View Store on Google Maps
+      </a>
+    </div>
+  </div>
+  <div class="contact-right">
+    <a href="https://maps.app.goo.gl/ACeR8KtkF9m9sWD3A" target="_blank" rel="noopener noreferrer" class="map-embed">
+      <span class="map-icon">🗺️</span>
+      <span class="map-label">Cloth Dude Store</span>
+      <span class="map-sub">Tap to open in Google Maps</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     SHARE / QR SECTION
+     ============================================================ -->
+<section id="share">
+  <div class="share-inner">
+    <p class="share-eyebrow">Share the vibe</p>
+    <h2 class="share-title">Scan & Shop</h2>
+    <p class="share-sub">
+      Share this page with friends or scan the QR code to visit Cloth Dude on any device. The full shopping experience, always in your pocket.
+    </p>
+    <div class="qr-box">
+      <span class="qr-icon">⬛</span>
+      QR Code
+    </div>
+    <button class="share-url" onclick="copyLink()">
+      <span id="share-url-text">clothdude.page / share</span>
+      <span class="copy-icon">⎘</span>
+    </button>
+    <p class="share-text">Scan to visit Cloth Dude — premium fashion, one tap away.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-logo">Cloth<span>.</span>Dude</div>
+      <p class="footer-tagline">
+        Premium fashion for those who wear their identity with intention. Quality threads, bold attitude.
+      </p>
+      <div class="footer-socials">
+        <a href="https://instagram.com/clothdude007" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+        </a>
+        <a href="https://wa.me/918210756163" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="WhatsApp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://maps.app.goo.gl/ACeR8KtkF9m9sWD3A" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Location">📍</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#" onclick="filterByCat('Shirts');return false;">Shirts</a></li>
+        <li><a href="#" onclick="filterByCat('Graphic Shirts');return false;">Graphic Shirts</a></li>
+        <li><a href="#" onclick="filterByCat('Oversized Shirts');return false;">Oversized Shirts</a></li>
+        <li><a href="#" onclick="filterByCat('Jeans');return false;">Jeans</a></li>
+        <li><a href="#" onclick="filterByCat('Pants');return false;">Pants</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="https://wa.me/918210756163" target="_blank" rel="noopener noreferrer">Order via WhatsApp</a></li>
+        <li><a href="https://instagram.com/clothdude007" target="_blank" rel="noopener noreferrer">DM on Instagram</a></li>
+        <li><a href="https://maps.app.goo.gl/ACeR8KtkF9m9sWD3A" target="_blank" rel="noopener noreferrer">Store Location</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Returns Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Brand</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Lookbook</a></li>
+        <li><a href="#">Collaborations</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© <span id="copy-year"></span> Cloth Dude. All rights reserved.</span>
+    <span>Designed with ♥ · Orders via <a href="https://wa.me/918210756163" target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" role="status" aria-live="polite" aria-atomic="true">Item added to cart ✓</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   CATALOG DATA
+   ============================================================ */
+/* Color name → hex lookup used throughout the app */
+const COLOR_HEX = {
+  "Black":       "#1a1a1a",
+  "White":       "#fafaf7",
+  "Beige":       "#e8dcc8",
+  "Taupe":       "#a89880",
+  "Sand":        "#d4c4a8",
+  "Charcoal":    "#3c3c3c",
+  "Stone":       "#9a9490",
+  "Navy":        "#1e2d4a",
+  "Cream":       "#f3ede3",
+  "Olive":       "#6b7040",
+  "Ash Grey":    "#b0aca8",
+  "Dusty Brown": "#8a6a58",
+  "Warm Grey":   "#8e8680",
+  "Muted Blue":  "#7090a8",
+  "Grey":        "#888888",
+  "Off White":   "#f0ebe2",
+  "Graphite":    "#555050",
+  "Mocha":       "#7a5a48",
+  /* — new colors for jeans & pants — */
+  "Blue":        "#3a6ea8",
+  "Dark Blue":   "#1a3a5c",
+  "Light Blue":  "#7aaed4",
+  "Faded Blue":  "#8ab4cc",
+  "Washed Blue": "#5a8cb0",
+  "Khaki":       "#c0aa78"
+};
+
+function colorHex(name) {
+  return COLOR_HEX[name] || "#cccccc";
+}
+
+const CATALOG = [
+  {
+    id: 1,
+    name: "Essential Oversized Shirt",
+    description: "A clean oversized shirt with a modern street-fashion silhouette. Designed for effortless everyday styling with a soft feel and relaxed premium fit.",
+    category: "Shirts",
+    price: 599,
+    oldPrice: 799,
+    colorNames: ["Black", "White", "Beige"],
+    sizes: ["S", "M", "L", "XL"],
+    tag: "Best Seller",
+    featured: true,
+    images: [
+      "https://i.ibb.co/F4YZXmsJ/01c09cf8e330b20475ae6ee06ba4dc80.jpg"
+    ]
+  },
+  {
+    id: 2,
+    name: "Minimal Taupe Shirt",
+    description: "A minimalist shirt in premium neutral tones, made for clean styling and a refined everyday look. Relaxed fit with a polished casual finish.",
+    category: "Shirts",
+    price: 599,
+    oldPrice: 749,
+    colorNames: ["Taupe", "Sand", "Black"],
+    sizes: ["M", "L", "XL"],
+    tag: "New",
+    featured: true,
+    images: [
+      "https://i.ibb.co/PvPXtx25/85e92e682784286546d6b60996cc17ed.jpg"
+    ]
+  },
+  {
+    id: 3,
+    name: "Urban Casual Shirt",
+    description: "A versatile casual shirt made for everyday wear. Clean lines, modern fit, and comfortable fabric make it a strong wardrobe essential.",
+    category: "Shirts",
+    price: 499,
+    oldPrice: 699,
+    colorNames: ["Charcoal", "Stone", "Navy"],
+    sizes: ["S", "M", "L", "XL"],
+    tag: "Sale",
+    featured: false,
+    images: [
+      "https://i.ibb.co/xKYMq01z/64436cfc3498419f77ab4c3ec3655dd5.jpg"
+    ]
+  },
+  {
+    id: 4,
+    name: "Signature Street Shirt",
+    description: "A signature street-style shirt with a relaxed profile and clean premium detailing. Built for sharp casual outfits with a fashion-forward edge.",
+    category: "Shirts",
+    price: 599,
+    oldPrice: 799,
+    colorNames: ["Cream", "Olive", "Black"],
+    sizes: ["M", "L", "XL", "XXL"],
+    tag: "Best Seller",
+    featured: true,
+    images: [
+      "https://i.ibb.co/p6LkV147/532599bd91b250b0009c1d75bd1c785e.jpg"
+    ]
+  },
+  {
+    id: 5,
+    name: "Graphic Casual Shirt",
+    description: "A bold shirt with graphic fashion appeal, made for standout streetwear styling. Balanced with a clean structure and comfortable everyday wearability.",
+    category: "Graphic Shirts",
+    price: 699,
+    oldPrice: 899,
+    colorNames: ["Black", "Ash Grey", "White"],
+    sizes: ["S", "M", "L", "XL"],
+    tag: "New",
+    featured: true,
+    images: [
+      "https://i.ibb.co/r23b69h1/b9afaee91057cff1bf7b7ead17368b2c.jpg"
+    ]
+  },
+  {
+    id: 6,
+    name: "Classic Beige Shirt",
+    description: "A timeless neutral shirt that delivers understated style and versatile wear. Ideal for customers who prefer soft tones and premium simplicity.",
+    category: "Shirts",
+    price: 499,
+    oldPrice: 649,
+    colorNames: ["Beige", "Cream", "Dusty Brown"],
+    sizes: ["S", "M", "L"],
+    tag: "Sale",
+    featured: false,
+    images: [
+      "https://i.ibb.co/p66Jsz70/b2b1f5c85bc2bf79b168249ffd49f396.jpg"
+    ]
+  },
+  {
+    id: 7,
+    name: "Modern Fit Shirt",
+    description: "A modern oversized shirt designed for effortless fashion styling. Features a soft drape, clean cut, and everyday comfort with a premium look.",
+    category: "Oversized Shirts",
+    price: 599,
+    oldPrice: 749,
+    colorNames: ["Black", "Olive", "Warm Grey"],
+    sizes: ["M", "L", "XL"],
+    tag: "Best Seller",
+    featured: false,
+    images: [
+      "https://i.ibb.co/cqhJCbs/ac45af29ef818e8d06716138f5c36212.jpg"
+    ]
+  },
+  {
+    id: 8,
+    name: "Premium Everyday Shirt",
+    description: "A premium everyday shirt made for repeat wear. Lightweight, stylish, and easy to pair with jeans or cargos for a refined casual outfit.",
+    category: "Shirts",
+    price: 499,
+    oldPrice: 699,
+    colorNames: ["Stone", "Black", "Muted Blue"],
+    sizes: ["S", "M", "L", "XL"],
+    tag: "Sale",
+    featured: false,
+    images: [
+      "https://i.ibb.co/gLzZkTzx/97045cba81f311d0cf3c2b94a0550484.jpg"
+    ]
+  },
+  {
+    id: 9,
+    name: "Neutral Core Shirt",
+    description: "A neutral-toned core shirt made for minimal wardrobes. Clean, modern, and easy to style for a premium everyday fashion look.",
+    category: "Shirts",
+    price: 599,
+    oldPrice: 799,
+    colorNames: ["Cream", "Taupe", "Black"],
+    sizes: ["S", "M", "L", "XL"],
+    tag: "New",
+    featured: true,
+    images: [
+      "https://i.ibb.co/nsDGBrRn/71892841c7210d3d3cccf391ac32e97d.jpg"
+    ]
+  },
+  {
+    id: 10,
+    name: "Daily Wear Shirt",
+    description: "A reliable daily wear shirt with clean styling and comfortable fabric. Designed for customers who want a stylish look at an easy price point.",
+    category: "Shirts",
+    price: 499,
+    oldPrice: 649,
+    colorNames: ["Grey", "Cream", "Olive"],
+    sizes: ["M", "L", "XL"],
+    tag: "Sale",
+    featured: false,
+    images: [
+      "https://i.ibb.co/1BN03Yy/a18e7e47fe28fa03edb3fa8e9baaf70f.jpg"
+    ]
+  },
+  {
+    id: 11,
+    name: "Monochrome Statement Shirt",
+    description: "A statement shirt with strong monochrome appeal and elevated street styling. Great for standout looks while staying clean and wearable.",
+    category: "Graphic Shirts",
+    price: 699,
+    oldPrice: 899,
+    colorNames: ["Black", "Off White", "Graphite"],
+    sizes: ["M", "L", "XL", "XXL"],
+    tag: "Best Seller",
+    featured: true,
+    images: [
+      "https://i.ibb.co/PGwKsZ6Z/a96c98fe3c2e91af228f58982bc4a518.jpg"
+    ]
+  },
+  {
+    id: 12,
+    name: "Luxury Basic Shirt",
+    description: "A luxury-inspired basic shirt with an oversized silhouette and clean design language. Built for customers who like subtle style with a premium touch.",
+    category: "Oversized Shirts",
+    price: 599,
+    oldPrice: 749,
+    colorNames: ["Mocha", "Black", "Beige"],
+    sizes: ["S", "M", "L", "XL"],
+    tag: "New",
+    featured: false,
+    images: [
+      "https://i.ibb.co/nNnty69Q/77900ac0156261792fe55895dd502a05.jpg"
+    ]
+  },
+  /* ── JEANS & PANTS ── */
+  {
+    id: 13,
+    name: "Classic Blue Jeans",
+    description: "A classic denim essential with a clean fit and everyday comfort. Designed for versatile styling with a premium casual look.",
+    category: "Jeans",
+    price: 599,
+    oldPrice: 799,
+    colorNames: ["Blue", "Dark Blue", "Black"],
+    sizes: ["28", "30", "32", "34", "36"],
+    tag: "Best Seller",
+    featured: true,
+    images: ["https://i.ibb.co/Kx86G3zX/873c212af1d7f8eabf6f8dcf3a091bcd.jpg"]
+  },
+  {
+    id: 14,
+    name: "Urban Slim Jeans",
+    description: "A modern slim-fit jean made for daily wear, combining clean structure with easy comfort.",
+    category: "Jeans",
+    price: 499,
+    oldPrice: 699,
+    colorNames: ["Black", "Grey", "Blue"],
+    sizes: ["28", "30", "32", "34"],
+    tag: "Sale",
+    featured: false,
+    images: ["https://i.ibb.co/WYf66Z1/8914b7043c1e097b41d70303a45f1e9e.jpg"]
+  },
+  {
+    id: 15,
+    name: "Relaxed Fit Denim",
+    description: "A relaxed fit denim built for effortless streetwear styling with a clean drape and comfortable feel.",
+    category: "Jeans",
+    price: 599,
+    oldPrice: 749,
+    colorNames: ["Light Blue", "Blue", "Charcoal"],
+    sizes: ["30", "32", "34", "36"],
+    tag: "New",
+    featured: true,
+    images: ["https://i.ibb.co/HTWSbQ70/6299071196a6182e22c5999f12239eab.jpg"]
+  },
+  {
+    id: 16,
+    name: "Cargo Utility Pant",
+    description: "A utility-inspired cargo pant with modern streetwear character, practical pockets, and a premium relaxed fit.",
+    category: "Pants",
+    price: 699,
+    oldPrice: 899,
+    colorNames: ["Olive", "Black", "Beige"],
+    sizes: ["30", "32", "34", "36"],
+    tag: "Best Seller",
+    featured: true,
+    images: ["https://i.ibb.co/0ymgcqR1/53a37c0aa948cc77ca3cb1e1d80ed0b9.jpg"]
+  },
+  {
+    id: 17,
+    name: "Everyday Straight Pant",
+    description: "A refined straight-fit pant designed for easy everyday styling with a clean premium finish.",
+    category: "Pants",
+    price: 599,
+    oldPrice: 799,
+    colorNames: ["Beige", "Khaki", "Black"],
+    sizes: ["28", "30", "32", "34", "36"],
+    tag: "New",
+    featured: true,
+    images: ["https://i.ibb.co/JFwyjS6z/bf4b1e77c5da45ef764d92a27f1838ac.jpg"]
+  },
+  {
+    id: 18,
+    name: "Essential Black Jeans",
+    description: "A wardrobe staple in clean black denim, styled for both casual and elevated everyday looks.",
+    category: "Jeans",
+    price: 499,
+    oldPrice: 649,
+    colorNames: ["Black", "Charcoal", "Grey"],
+    sizes: ["28", "30", "32", "34"],
+    tag: "Sale",
+    featured: false,
+    images: ["https://i.ibb.co/4wF36zBs/f3a9ff2d356ed2944128d03755029073.jpg"]
+  },
+  {
+    id: 19,
+    name: "Premium Loose Fit Jeans",
+    description: "A premium loose-fit jean with a relaxed silhouette made for modern street-style outfits.",
+    category: "Jeans",
+    price: 599,
+    oldPrice: 749,
+    colorNames: ["Blue", "Faded Blue", "Black"],
+    sizes: ["30", "32", "34", "36"],
+    tag: "Best Seller",
+    featured: true,
+    images: ["https://i.ibb.co/4Z7dBGDZ/ebf38304ff76080bc236879476f1303d.jpg"]
+  },
+  {
+    id: 20,
+    name: "Minimal Tapered Pant",
+    description: "A tapered pant with minimalist styling, tailored for customers who want comfort with a sharp casual edge.",
+    category: "Pants",
+    price: 499,
+    oldPrice: 699,
+    colorNames: ["Grey", "Navy", "Black"],
+    sizes: ["28", "30", "32", "34"],
+    tag: "Sale",
+    featured: false,
+    images: ["https://i.ibb.co/sJkz8G9b/e545b35c762bd321a45250b5dfaa9e1c.jpg"]
+  },
+  {
+    id: 21,
+    name: "Streetwear Denim Pant",
+    description: "A clean streetwear denim pant with a balanced fit and modern silhouette for daily wear.",
+    category: "Jeans",
+    price: 599,
+    oldPrice: 799,
+    colorNames: ["Blue", "Dark Blue", "Black"],
+    sizes: ["30", "32", "34", "36"],
+    tag: "New",
+    featured: true,
+    images: ["https://i.ibb.co/TB3VRfWx/d90a9fc1d84f770f8b2a766d510189d6.jpg"]
+  },
+  {
+    id: 22,
+    name: "Daily Wear Chino Pant",
+    description: "A comfortable chino-style pant made for daily outfits with a simple clean finish and easy styling.",
+    category: "Pants",
+    price: 499,
+    oldPrice: 649,
+    colorNames: ["Khaki", "Olive", "Black"],
+    sizes: ["28", "30", "32", "34", "36"],
+    tag: "Sale",
+    featured: false,
+    images: ["https://i.ibb.co/sp6cy0Dh/75f9dfb780ac777d85b6efb5d14a6cc4.jpg"]
+  },
+  {
+    id: 23,
+    name: "Statement Wash Jeans",
+    description: "A standout washed denim piece with strong streetwear appeal and a bold premium look.",
+    category: "Jeans",
+    price: 699,
+    oldPrice: 899,
+    colorNames: ["Washed Blue", "Black", "Grey"],
+    sizes: ["30", "32", "34", "36"],
+    tag: "Best Seller",
+    featured: true,
+    images: ["https://i.ibb.co/rGCwhK6j/2f86849e8db663b0c8595dd735648880.jpg"]
+  },
+  {
+    id: 24,
+    name: "Premium Relaxed Pant",
+    description: "A relaxed premium pant designed for modern casual styling with soft structure and everyday comfort.",
+    category: "Pants",
+    price: 599,
+    oldPrice: 749,
+    colorNames: ["Mocha", "Black", "Beige"],
+    sizes: ["28", "30", "32", "34", "36"],
+    tag: "New",
+    featured: true,
+    images: ["https://i.ibb.co/67q03qB6/99f24fe5c89d8a14d64cb7e5889fdf8e.jpg"]
+  }
+].map(p => ({
+  ...p,
+  colors: p.colorNames.map(n => colorHex(n))
+}));
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const CART_VERSION = 3; // bump when cart schema changes
+let _savedCart = [];
+try {
+  const raw = JSON.parse(localStorage.getItem('cdCart') || '[]');
+  const ver = parseInt(localStorage.getItem('cdCartVer') || '0', 10);
+  _savedCart = ver === CART_VERSION ? raw : [];
+} catch(e) { _savedCart = []; }
+let cart = _savedCart;
+
+let activeCategory = 'all';
+let activeColors = [];
+let activeSizes = [];
+let minPrice = null;
+let maxPrice = null;
+let sortOrder = 'default';
+let searchQuery = '';
+let filteredProducts = [...CATALOG];
+let _uidCounter = Date.now();
+
+// Modal state
+let modalProduct = null;
+let modalQty = 1;
+let modalColor = null;
+let modalSize = null;
+let modalImageIndex = 0;
+
+/* ============================================================
+   SCROLL LOCK — iOS-safe, nested-call-safe
+   ============================================================ */
+let _scrollY = 0;
+let _lockDepth = 0;
+function lockScroll() {
+  if (_lockDepth === 0) {
+    _scrollY = window.scrollY;
+    document.body.style.top = `-${_scrollY}px`;
+    document.body.classList.add('scroll-locked');
+  }
+  _lockDepth++;
+}
+function unlockScroll() {
+  _lockDepth = Math.max(0, _lockDepth - 1);
+  if (_lockDepth === 0) {
+    document.body.classList.remove('scroll-locked');
+    document.body.style.top = '';
+    window.scrollTo({ top: _scrollY, behavior: 'instant' });
+  }
+}
+function forceUnlockScroll() {
+  _lockDepth = 0;
+  document.body.classList.remove('scroll-locked');
+  document.body.style.top = '';
+  window.scrollTo({ top: _scrollY, behavior: 'instant' });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  updateStickyOffset();
+  buildColorFilterDots();
+  renderHeroCards();
+  renderFeatured();
+  renderProducts();
+  updateCartUI();
+  setupNavScroll();
+  setupSearch();
+});
+
+function updateStickyOffset() {
+  const catBar = document.getElementById('cat-bar');
+  if (catBar) {
+    document.documentElement.style.setProperty('--cat-h', catBar.offsetHeight + 'px');
+  }
+}
+window.addEventListener('resize', updateStickyOffset);
+
+/* ============================================================
+   NAVBAR SCROLL
+   ============================================================ */
+function setupNavScroll() {
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+function setupSearch() {
+  // Desktop search bar
+  const input = document.getElementById('nav-search');
+  let timer;
+  input.addEventListener('input', e => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      applyFilters();
+      if (searchQuery) scrollToShop();
+    }, 280);
+  });
+
+  // Mobile search toggle
+  const mToggle = document.getElementById('mobile-search-toggle');
+  const mBar = document.getElementById('mobile-search-bar');
+  const mInput = document.getElementById('mobile-search-input');
+  if (mToggle && mBar && mInput) {
+    mToggle.addEventListener('click', () => {
+      const isOpen = mBar.classList.toggle('open');
+      if (isOpen) { setTimeout(() => mInput.focus(), 50); }
+      else { mInput.value = ''; searchQuery = ''; applyFilters(); }
+    });
+    mInput.addEventListener('input', e => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        // also sync desktop input
+        const desktopInput = document.getElementById('nav-search');
+        if (desktopInput) desktopInput.value = e.target.value;
+        applyFilters();
+        if (searchQuery) scrollToShop();
+      }, 280);
+    });
+  }
+}
+
+/* ============================================================
+   CATEGORY FILTER
+   ============================================================ */
+document.getElementById('cat-bar-inner').addEventListener('click', e => {
+  const btn = e.target.closest('.cat-btn');
+  if (!btn) return;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeCategory = btn.dataset.cat;
+  applyFilters();
+  scrollToShop();
+});
+
+function filterByCat(cat) {
+  activeCategory = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  applyFilters();
+  scrollToShop(true);
+  return false;
+}
+
+/* ============================================================
+   COLOR FILTER DOTS (built from catalog)
+   ============================================================ */
+function buildColorFilterDots() {
+  const colorMap = {};
+  CATALOG.forEach(p => {
+    p.colors.forEach((c, i) => {
+      if (!colorMap[c]) colorMap[c] = p.colorNames[i];
+    });
+  });
+  const container = document.getElementById('filter-colors');
+  container.innerHTML = '';
+  Object.entries(colorMap).forEach(([hex, name]) => {
+    const dot = document.createElement('button');
+    dot.className = 'color-dot';
+    dot.style.background = hex;
+    dot.title = name;
+    dot.dataset.color = hex;
+    dot.setAttribute('aria-label', name);
+    dot.addEventListener('click', () => {
+      dot.classList.toggle('active');
+      if (activeColors.includes(hex)) {
+        activeColors = activeColors.filter(c => c !== hex);
+      } else {
+        activeColors.push(hex);
+      }
+    });
+    container.appendChild(dot);
+  });
+}
+
+/* ============================================================
+   SIZE CHIPS
+   ============================================================ */
+document.getElementById('filter-sizes').addEventListener('click', e => {
+  const chip = e.target.closest('.size-chip');
+  if (!chip) return;
+  chip.classList.toggle('active');
+  const s = chip.dataset.size;
+  if (activeSizes.includes(s)) {
+    activeSizes = activeSizes.filter(x => x !== s);
+  } else {
+    activeSizes.push(s);
+  }
+});
+
+/* ============================================================
+   APPLY FILTERS
+   ============================================================ */
+function applyFilters(closeMobile = false) {
+  const minP = parseFloat(document.getElementById('min-price').value) || 0;
+  const maxP = parseFloat(document.getElementById('max-price').value) || Infinity;
+
+  filteredProducts = CATALOG.filter(p => {
+    if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+    if (p.price < minP || p.price > maxP) return false;
+    if (activeColors.length && !p.colors.some(c => activeColors.includes(c))) return false;
+    if (activeSizes.length && !p.sizes.some(s => activeSizes.includes(s))) return false;
+    if (searchQuery && !p.name.toLowerCase().includes(searchQuery) && !p.description.toLowerCase().includes(searchQuery) && !p.category.toLowerCase().includes(searchQuery)) return false;
+    return true;
+  });
+
+  sortProducts(true);
+  renderProducts();
+
+  if (closeMobile) {
+    document.getElementById('filter-panel').classList.remove('mobile-open');
+    unlockScroll();
+  }
+}
+
+function sortProducts(skipRender = false) {
+  const order = document.getElementById('sort-select').value;
+  sortOrder = order;
+  if (order === 'price-asc') filteredProducts.sort((a, b) => a.price - b.price);
+  else if (order === 'price-desc') filteredProducts.sort((a, b) => b.price - a.price);
+  else if (order === 'name-asc') filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+  // default: keep current filteredProducts order (already filtered from CATALOG which is in natural order)
+  if (!skipRender) renderProducts();
+}
+
+function clearFilters() {
+  activeCategory = 'all';
+  activeColors = [];
+  activeSizes = [];
+  searchQuery = '';
+  document.getElementById('min-price').value = '';
+  document.getElementById('max-price').value = '';
+  document.getElementById('nav-search').value = '';
+  document.getElementById('sort-select').value = 'default';
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+  filteredProducts = [...CATALOG];
+  renderProducts();
+}
+
+function toggleMobileFilter() {
+  const panel = document.getElementById('filter-panel');
+  const isOpen = panel.classList.toggle('mobile-open');
+  if (isOpen) lockScroll(); else unlockScroll();
+}
+
+/* ============================================================
+   RENDER HERO CARDS — 2 featured products floating on hero
+   ============================================================ */
+function renderHeroCards() {
+  const picks = CATALOG.filter(p => p.featured).slice(0, 2);
+  const wrap = document.getElementById('hero-cards');
+  if (!wrap) return;
+  wrap.innerHTML = picks.map(p => `
+    <div class="hero-card" onclick="openModal(${p.id})">
+      <div class="hero-card-img">
+        <img src="${p.images[0]}" alt="${p.name}" loading="eager"/>
+      </div>
+      <span class="hero-card-badge featured-tag ${tagClass(p.tag)}">${p.tag}</span>
+      <div class="hero-card-body">
+        <div class="hero-card-name">${p.name.toUpperCase()}</div>
+        <div class="hero-card-price">${formatPrice(p.price)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   RENDER FEATURED
+   ============================================================ */
+function renderFeatured() {
+  const featured = CATALOG.filter(p => p.featured).slice(0, 3);
+  const grid = document.getElementById('featured-grid');
+  grid.innerHTML = featured.map((p) => `
+    <div class="featured-card" onclick="openModal(${p.id})">
+      <img src="${p.images[0]}" alt="${p.name}" loading="lazy"/>
+      <span class="featured-tag ${tagClass(p.tag)}">${p.tag}</span>
+      <div class="featured-card-info">
+        <h3>${p.name}</h3>
+        <p>${formatPrice(p.price)}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   RENDER PRODUCTS
+   ============================================================ */
+function renderProducts() {
+  const grid = document.getElementById('product-grid');
+  document.getElementById('product-count').textContent = `${filteredProducts.length} product${filteredProducts.length !== 1 ? 's' : ''}`;
+
+  if (!filteredProducts.length) {
+    grid.innerHTML = `<div class="no-results"><p>No products match your filters.</p><br><button class="btn-primary" style="margin-top:16px;" onclick="clearFilters()">Clear Filters</button></div>`;
+    return;
+  }
+
+  grid.innerHTML = filteredProducts.map(p => `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-card-img">
+        <img src="${p.images[0]}" alt="${p.name}" loading="lazy"/>
+        <div class="product-card-quick-add">Quick View</div>
+        ${p.tag ? `<span class="card-tag featured-tag ${tagClass(p.tag)}">${p.tag}</span>` : ''}
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-name">${p.name}</div>
+        <div class="product-card-cat">${p.category}</div>
+        <div class="product-card-price">
+          <span class="price-current">${formatPrice(p.price)}</span>
+          ${p.oldPrice ? `<span class="price-old">${formatPrice(p.oldPrice)}</span>` : ''}
+        </div>
+        <div class="card-colors">
+          ${p.colors.slice(0, 4).map((c, i) => `<span class="card-color-dot" style="background:${c}" title="${p.colorNames[i]}"></span>`).join('')}
+          ${p.colors.length > 4 ? `<span style="font-size:0.7rem;color:var(--taupe);line-height:14px;">+${p.colors.length - 4}</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function tagClass(tag) {
+  if (tag === 'New') return 'tag-new';
+  if (tag === 'Sale') return 'tag-sale';
+  if (tag === 'Best Seller') return 'tag-best';
+  return '';
+}
+
+function formatPrice(price) {
+  return `₹${price.toLocaleString('en-IN')}`;
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+function openModal(productId) {
+  modalProduct = CATALOG.find(p => p.id === productId);
+  if (!modalProduct) return;
+
+  modalQty = 1;
+  modalColor = modalProduct.colors[0];
+  modalSize = modalProduct.sizes[0];
+  modalImageIndex = 0;
+
+  // Fill modal
+  document.getElementById('modal-name').textContent = modalProduct.name;
+  document.getElementById('modal-cat').textContent = modalProduct.category;
+  document.getElementById('modal-price').textContent = formatPrice(modalProduct.price);
+  const oldEl = document.getElementById('modal-old-price');
+  oldEl.textContent = modalProduct.oldPrice ? formatPrice(modalProduct.oldPrice) : '';
+  document.getElementById('modal-desc').textContent = modalProduct.description;
+  document.getElementById('modal-qty').textContent = modalQty;
+  document.getElementById('modal-selected-color').textContent = modalProduct.colorNames[0];
+  document.getElementById('modal-selected-size').textContent = modalSize;
+
+  // Tag
+  const tagEl = document.getElementById('modal-tag');
+  if (modalProduct.tag) {
+    tagEl.className = `modal-tag featured-tag ${tagClass(modalProduct.tag)}`;
+    tagEl.textContent = modalProduct.tag;
+    tagEl.style.display = 'inline-block';
+  } else {
+    tagEl.style.display = 'none';
+  }
+
+  // Main image
+  document.getElementById('modal-main-img').src = modalProduct.images[0];
+  document.getElementById('modal-main-img').alt = modalProduct.name;
+
+  // Thumbs
+  const thumbsEl = document.getElementById('modal-thumbs');
+  thumbsEl.innerHTML = modalProduct.images.map((img, i) => `
+    <div class="modal-thumb ${i === 0 ? 'active' : ''}" onclick="switchModalImage(${i})">
+      <img src="${img}" alt="${modalProduct.name} view ${i+1}" loading="lazy"/>
+    </div>
+  `).join('');
+
+  // Colors — use data-index to avoid special char issues in onclick
+  const colorsEl = document.getElementById('modal-colors');
+  colorsEl.innerHTML = modalProduct.colors.map((c, i) => `
+    <button class="modal-color-btn ${i === 0 ? 'active' : ''}"
+      style="background:${c}"
+      data-color="${c}"
+      data-name="${modalProduct.colorNames[i]}"
+      data-index="${i}"
+      title="${modalProduct.colorNames[i]}"
+      onclick="selectModalColorByIndex(this)"
+      aria-label="${modalProduct.colorNames[i]}">
+    </button>
+  `).join('');
+
+  // Sizes
+  const sizesEl = document.getElementById('modal-sizes');
+  sizesEl.innerHTML = modalProduct.sizes.map((s, i) => `
+    <button class="modal-size-btn ${i === 0 ? 'active' : ''}"
+      onclick="selectModalSize(this, '${s}')"
+      data-size="${s}">
+      ${s}
+    </button>
+  `).join('');
+
+  // Open
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  // Focus the close button for accessibility
+  setTimeout(() => {
+    const closeBtn = document.getElementById('modal-close');
+    if (closeBtn) closeBtn.focus();
+  }, 50);
+  lockScroll();
+}
+
+function closeModal() {
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+  forceUnlockScroll();
+}
+
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+});
+
+function switchModalImage(index) {
+  modalImageIndex = index;
+  document.getElementById('modal-main-img').style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('modal-main-img').src = modalProduct.images[index];
+    document.getElementById('modal-main-img').style.opacity = '1';
+  }, 150);
+  document.querySelectorAll('.modal-thumb').forEach((t, i) => t.classList.toggle('active', i === index));
+}
+
+function selectModalColorByIndex(btn) {
+  modalColor = btn.dataset.color;
+  const name = btn.dataset.name;
+  document.getElementById('modal-selected-color').textContent = name;
+  document.querySelectorAll('.modal-color-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function selectModalColor(btn, color, name) {
+  modalColor = color;
+  document.getElementById('modal-selected-color').textContent = name;
+  document.querySelectorAll('.modal-color-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function selectModalSize(btn, size) {
+  modalSize = size;
+  document.getElementById('modal-selected-size').textContent = size;
+  document.querySelectorAll('.modal-size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function changeQty(delta) {
+  modalQty = Math.max(1, modalQty + delta);
+  document.getElementById('modal-qty').textContent = modalQty;
+}
+
+/* ============================================================
+   CART
+   ============================================================ */
+function addToCart() {
+  if (!modalProduct) return;
+  if (!modalSize) { showToast('Please select a size'); return; }
+
+  const colorIdx = modalProduct.colors.indexOf(modalColor);
+  const colorName = colorIdx >= 0 ? modalProduct.colorNames[colorIdx] : modalColor;
+
+  const existing = cart.find(i =>
+    i.productId === modalProduct.id &&
+    i.size === modalSize &&
+    i.color === modalColor
+  );
+
+  if (existing) {
+    existing.qty += modalQty;
+  } else {
+    cart.push({
+      productId: modalProduct.id,
+      name: modalProduct.name,
+      price: modalProduct.price,
+      image: modalProduct.images[0],
+      size: modalSize,
+      color: modalColor,
+      colorName,
+      qty: modalQty,
+      uid: ++_uidCounter
+    });
+  }
+
+  saveCart();
+  updateCartUI();
+  closeModal();
+  showToast(`${modalProduct.name} added to cart ✓`);
+}
+
+function removeFromCart(uid) {
+  cart = cart.filter(i => i.uid !== uid);
+  saveCart();
+  updateCartUI();
+  renderCartItems();
+}
+
+function updateCartQty(uid, delta) {
+  const item = cart.find(i => i.uid === uid);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart();
+  updateCartUI();
+  renderCartItems();
+}
+
+function saveCart() {
+  localStorage.setItem('cdCart', JSON.stringify(cart));
+  localStorage.setItem('cdCartVer', String(CART_VERSION));
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = count;
+  badge.classList.toggle('show', count > 0);
+  document.getElementById('cart-total').textContent = formatPrice(total);
+  // Disable WhatsApp button when cart is empty
+  const waBtn = document.getElementById('whatsapp-btn');
+  if (waBtn) {
+    waBtn.disabled = count === 0;
+    waBtn.style.opacity = count === 0 ? '0.45' : '1';
+    waBtn.style.cursor = count === 0 ? 'not-allowed' : 'pointer';
+  }
+}
+
+function openCart() {
+  renderCartItems();
+  document.getElementById('cart-drawer').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('open');
+  lockScroll();
+}
+
+function closeCart() {
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('open');
+  unlockScroll();
+}
+
+document.getElementById('cart-open-btn').addEventListener('click', openCart);
+
+function renderCartItems() {
+  const el = document.getElementById('cart-items-list');
+
+  if (!cart.length) {
+    el.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛍️</div>
+        <p>Your cart is empty.<br>Start adding pieces you love.</p>
+      </div>`;
+    return;
+  }
+
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img">
+        <img src="${item.image}" alt="${item.name}" loading="lazy"/>
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-meta">
+          Size: ${item.size} &nbsp;·&nbsp;
+          <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${item.color};border:1px solid rgba(0,0,0,0.15);vertical-align:middle;margin-right:3px;"></span>
+          ${item.colorName}
+        </div>
+        <div class="cart-item-price">
+          ${formatPrice(item.price * item.qty)}
+          ${item.qty > 1 ? `<span style="font-size:0.72rem;color:var(--taupe);font-weight:400;"> (${formatPrice(item.price)} × ${item.qty})</span>` : ''}
+        </div>
+        <div class="cart-item-qty">
+          <button class="cart-qty-btn" onclick="updateCartQty(${item.uid}, -1)" aria-label="Decrease quantity">−</button>
+          <span class="cart-qty-num">${item.qty}</span>
+          <button class="cart-qty-btn" onclick="updateCartQty(${item.uid}, 1)" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div>
+        <button class="cart-remove" onclick="removeFromCart(${item.uid})" title="Remove item" aria-label="Remove ${item.name}">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   WHATSAPP CHECKOUT
+   ============================================================ */
+function checkoutWhatsApp() {
+  if (!cart.length) {
+    showToast('Add items to your cart first!');
+    return;
+  }
+
+  const itemsText = cart.map(i =>
+    `• ${i.name} | Size: ${i.size} | Color: ${i.colorName} | Qty: ${i.qty} | ${formatPrice(i.price * i.qty)}`
+  ).join('\n');
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  const message =
+`Hello Cloth Dude, I want to place an order.
+
+Items:
+${itemsText}
+
+Total:
+${formatPrice(total)}
+
+Please confirm availability and next steps.`;
+
+  const encoded = encodeURIComponent(message);
+  window.open(`https://wa.me/918210756163?text=${encoded}`, '_blank');
+}
+
+/* ============================================================
+   COPY LINK
+   ============================================================ */
+function copyLink() {
+  const url = window.location.href;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showToast('Link copied! ✓'));
+  } else {
+    const el = document.createElement('textarea');
+    el.value = url;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('Link copied! ✓');
+  }
+  document.getElementById('share-url-text').textContent = 'Copied!';
+  setTimeout(() => {
+    document.getElementById('share-url-text').textContent = window.location.hostname || 'clothdude.store';
+  }, 2000);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+/* ============================================================
+   SCROLL TO SHOP
+   ============================================================ */
+function scrollToShop(force = false) {
+  const shop = document.getElementById('shop');
+  const navH = document.getElementById('navbar').offsetHeight;
+  const catH = document.getElementById('cat-bar').offsetHeight;
+  const offset = navH + catH;
+  const shopTop = shop.getBoundingClientRect().top;
+  // Only scroll if shop section is not already visible near top
+  if (!force && shopTop >= 0 && shopTop <= offset + 80) return;
+  const top = shop.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+/* ============================================================
+   KEYBOARD ACCESSIBILITY
+   ============================================================ */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const modalOpen = document.getElementById('modal-overlay').classList.contains('open');
+  const cartOpen = document.getElementById('cart-drawer').classList.contains('open');
+  const filterOpen = document.getElementById('filter-panel').classList.contains('mobile-open');
+  if (modalOpen) { closeModal(); return; }
+  if (cartOpen) { closeCart(); return; }
+  if (filterOpen) { toggleMobileFilter(); return; }
+});
+
+/* ============================================================
+   INIT MISC
+   ============================================================ */
+// Share URL display
+document.getElementById('share-url-text').textContent = window.location.hostname || 'clothdude.store';
+// Copyright year
+document.getElementById('copy-year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
